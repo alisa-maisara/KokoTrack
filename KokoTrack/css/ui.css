@@ -1,0 +1,218 @@
+/* =========================================================
+   KokoTrack - shared UI
+   Load LAST on every student page (after page css + layout.css).
+   One look for: page frame, page heading, cards, tables,
+   buttons, form fields, alerts, footer.
+
+   Type scale used everywhere
+     page title   20px / 700
+     card title   14px / 700
+     body         13px
+     helper text  12px  (muted)
+   ========================================================= */
+
+:root {
+    --ink: #173B57;
+    --muted: #66788A;
+    --line: #E3E9ED;
+    --soft: #F5F8FA;
+    --blue: #2861C9;
+    --navy: #050A58;
+    --teal: #2A9D8F;
+}
+
+/* ---------- page frame: same width and padding everywhere ---------- */
+.dashboard-content,
+.profile-content,
+.register-content,
+.result-content,
+.certificate-content,
+.form-content {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 24px 40px;
+}
+
+/* ---------- page heading: big title + small subtitle ---------- */
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.page-heading h1 {
+    margin: 0 0 3px;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ---------- cards ---------- */
+.dashboard-card,
+.profile-card,
+.result-panel,
+.student-info-card,
+.kpi-card,
+.cert-card,
+.forms-status-table-card,
+.record-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(23, 59, 87, 0.04);
+}
+
+.cert-card:hover {
+    transform: none;
+    box-shadow: 0 2px 6px rgba(23, 59, 87, 0.08);
+}
+
+/* card titles: same size on every page */
+.card-header h2,
+.grade-header h2,
+.result-panel .section-label,
+.upload-card-header h2 {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.card-header p,
+.grade-header p,
+.section-sublabel,
+.upload-card-header p {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* ---------- tables ---------- */
+.result-table th,
+.status-table th,
+.pajsk-table th {
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-table th {
+    font-size: 11px;
+    letter-spacing: 0.4px;
+}
+
+.result-table td,
+.status-table td {
+    font-size: 13px;
+}
+
+.status-table tbody tr:hover td,
+.result-table tbody tr:hover td {
+    background: #FAFCFD;
+}
+
+/* ---------- buttons: one size, no lift animation ---------- */
+.login-button,
+.view-button,
+.submit-button {
+    min-width: 130px;
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.login-button:hover,
+.view-button:hover,
+.submit-button:hover,
+.login-button:active {
+    transform: none;
+    box-shadow: none;
+}
+
+.cancel-btn,
+.cancel-button {
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ---------- form fields ---------- */
+.form-group input,
+.form-group select,
+.form-group textarea,
+.form-select {
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.form-select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(40, 97, 201, 0.14);
+}
+
+/* ---------- alerts ---------- */
+.alert,
+.alert-box {
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.alert-success { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+.alert-danger,
+.alert-error   { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+/* ---------- footer ---------- */
+.footer {
+    padding: 18px 12px;
+    text-align: center;
+    color: #91A2B3;
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+    .dashboard-content,
+    .profile-content,
+    .register-content,
+    .result-content,
+    .certificate-content,
+    .form-content {
+        padding: 8px 14px 30px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

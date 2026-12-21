@@ -1,0 +1,1233 @@
+/* =========================================================
+   KOKOTRACK
+   STUDENT DASHBOARD PAGE
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    font-family:
+        "Inter",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #F4F9F8;
+
+    color: #173B57;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.dashboard-layout {
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 235px;
+    height: 100vh;
+
+    padding: 17px 22px;
+
+    background: #050A58;
+
+    color: #FFFFFF;
+
+    z-index: 100;
+
+    overflow-y: auto;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.sidebar.collapsed {
+    transform: translateX(-100%);
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.sidebar-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 25px;
+}
+
+
+.brand-logo {
+    width: 32px;
+    height: 32px;
+
+    color: #55B6F4;
+}
+
+
+.brand-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+.sidebar-brand > span {
+    color: #FFFFFF;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.4px;
+}
+
+
+/* =========================================================
+   SCHOOL INFORMATION
+   ========================================================= */
+
+.school-info {
+    margin-bottom: 25px;
+
+    padding: 0 3px;
+}
+
+
+.info-group {
+    margin-bottom: 18px;
+}
+
+
+.info-label {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    text-decoration: underline;
+}
+
+
+.info-group strong {
+    display: block;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+
+    line-height: 1.35;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.sidebar-nav {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.nav-item {
+    min-height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 7px 3px;
+
+    color: #FFFFFF;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+.nav-item.active {
+    background: #2861C9;
+}
+
+
+.nav-icon {
+    width: 30px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #55B6F4;
+}
+
+
+.nav-item.active .nav-icon {
+    color: #FFFFFF;
+}
+
+
+.nav-icon svg {
+    width: 28px;
+    height: 28px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    min-height: 100vh;
+
+    margin-left: 235px;
+
+    transition:
+        margin-left 0.3s ease;
+}
+
+
+.main-content.expanded {
+    margin-left: 0;
+}
+
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.topbar {
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 28px 0 12px;
+
+    background: #F4F9F8;
+}
+
+
+.topbar-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+.menu-button {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+
+.menu-button span {
+    width: 19px;
+    height: 1.5px;
+
+    background: #050A58;
+
+    border-radius: 2px;
+}
+
+
+.page-title {
+    color: #173B57;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   TOP RIGHT
+   ========================================================= */
+
+.topbar-right {
+    display: flex;
+
+    align-items: center;
+
+    gap: 27px;
+}
+
+
+.notification-button {
+    position: relative;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    color: #050A58;
+}
+
+
+.notification-button svg {
+    width: 25px;
+    height: 25px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.4;
+}
+
+
+.notification-badge {
+    position: absolute;
+
+    top: 1px;
+    right: 0;
+
+    width: 13px;
+    height: 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #EF4444;
+
+    color: #FFFFFF;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+
+.user-profile {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #173B57;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+
+    fill: none;
+
+    stroke: #050A58;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+}
+
+
+/* =========================================================
+   DASHBOARD CONTENT
+   ========================================================= */
+
+.dashboard-content {
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 25px 25px 35px;
+}
+
+
+/* =========================================================
+   WELCOME ROW
+   ========================================================= */
+
+.welcome-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+    min-height: 30px;
+}
+
+
+.welcome-row h1 {
+    color: #173B57;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+.current-merit {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #173B57;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DASHBOARD CARDS
+   ========================================================= */
+
+.dashboard-card {
+    width: 100%;
+
+    margin-bottom: 20px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E3E9ED;
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 2px 8px rgba(23, 59, 87, 0.05);
+
+    overflow: hidden;
+}
+
+
+.card-header {
+    padding: 18px 20px 0;
+}
+
+
+.card-header h2 {
+    margin-bottom: 3px;
+
+    color: #173B57;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+.card-header p {
+    color: #66788A;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   GRADE CARD
+   ========================================================= */
+
+.grade-card {
+    padding: 18px 20px 16px;
+}
+
+
+.grade-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+}
+
+
+.grade-header h2 {
+    margin-bottom: 3px;
+
+    color: #173B57;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+.grade-header p {
+    color: #66788A;
+
+    font-size: 11px;
+}
+
+
+.grade-score {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 2px;
+}
+
+
+.grade-score strong {
+    color: #173B57;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+.grade-score span {
+    color: #66788A;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+   ========================================================= */
+
+.progress-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    padding-bottom: 18px;
+}
+
+
+.progress-track {
+    width: 100%;
+
+    height: 11px;
+
+    background: #E8EDF1;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+
+.progress-fill {
+    height: 100%;
+
+    background: linear-gradient(90deg, #2674FF, #45B7EC);
+
+    border-radius: 8px;
+}
+
+
+.progress-start,
+.progress-end {
+    position: absolute;
+
+    bottom: 0;
+
+    color: #66788A;
+
+    font-size: 11px;
+}
+
+
+.progress-start {
+    left: 0;
+}
+
+
+.progress-end {
+    right: 0;
+}
+
+
+.grade-target-label {
+    margin-top: -2px;
+    margin-bottom: 12px;
+
+    text-align: right;
+
+    color: #66788A;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   GRADE MILESTONES
+   ========================================================= */
+
+.grade-milestones {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 4px;
+}
+
+
+.grade-level {
+    min-height: 38px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 2px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+}
+
+
+.grade-level strong {
+    font-size: 11px;
+}
+
+
+.grade-level span {
+    font-size: 11px;
+}
+
+
+.grade-a {
+    background: #DDF8EA;
+
+    color: #25865A;
+}
+
+
+.grade-b {
+    background: #E5EEFF;
+
+    color: #2861C9;
+}
+
+
+.grade-b.active {
+    background: #2861C9;
+
+    color: #FFFFFF;
+
+    border: 1px solid #2861C9;
+}
+
+
+.grade-c {
+    background: #FFF3D7;
+
+    color: #A77913;
+}
+
+
+.grade-d {
+    background: #FFE7E7;
+
+    color: #B54F4F;
+}
+
+
+/* =========================================================
+   DOMAIN TAGS
+   ========================================================= */
+
+.domain-tags {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    padding: 12px 20px 0;
+}
+
+
+.domain-tag {
+    padding: 5px 10px;
+
+    border-radius: 10px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+.domain-tag.clubs {
+    background: #EDF4FF;
+
+    color: #2861C9;
+}
+
+
+.domain-tag.uniform {
+    background: #FFF3D7;
+
+    color: #A77913;
+}
+
+
+.domain-tag.sports {
+    background: #DDF8EA;
+
+    color: #25865A;
+}
+
+
+.domain-tag.extra {
+    background: #FFE7E7;
+
+    color: #B54F4F;
+}
+
+
+/* =========================================================
+   RADAR CHART
+   ========================================================= */
+
+.radar-container {
+    display: flex;
+
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 5px 35px 18px;
+}
+
+
+.radar-chart {
+    width: 100%;
+
+    max-width: 510px;
+
+    height: 205px;
+}
+
+
+.radar-grid {
+    fill: none;
+
+    stroke: #DCE3E8;
+
+    stroke-width: 1;
+
+    stroke-dasharray: 3 3;
+}
+
+
+.radar-guide {
+    stroke: #DCE3E8;
+
+    stroke-width: 1;
+
+    stroke-dasharray: 3 3;
+}
+
+
+.radar-area {
+    fill: rgba(41, 98, 201, 0.15);
+}
+
+
+.radar-line {
+    fill: none;
+
+    stroke: #2861C9;
+
+    stroke-width: 2;
+}
+
+
+.radar-point {
+    fill: #FFFFFF;
+
+    stroke: #2861C9;
+
+    stroke-width: 2;
+}
+
+
+.radar-label {
+    fill: #173B57;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   LINE CHART
+   ========================================================= */
+
+.progression-card {
+    padding-bottom: 18px;
+}
+
+
+.line-chart-container {
+    width: 100%;
+
+    padding: 4px 20px 0;
+}
+
+
+.line-chart {
+    display: block;
+
+    width: 100%;
+
+    height: 170px;
+}
+
+
+.chart-grid {
+    stroke: #E8EDF2;
+
+    stroke-width: 1;
+
+    stroke-dasharray: 3 3;
+}
+
+
+.axis-label {
+    fill: #66788A;
+
+    font-size: 11px;
+}
+
+
+.progress-line {
+    fill: none;
+
+    stroke: #2861C9;
+
+    stroke-width: 2.2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+.progress-point {
+    fill: #FFFFFF;
+
+    stroke: #2861C9;
+
+    stroke-width: 2;
+}
+
+
+.progress-point.current {
+    fill: #2861C9;
+}
+
+
+/* =========================================================
+   MERIT VALUES
+   ========================================================= */
+
+.merit-values {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 0 20px;
+}
+
+
+.merit-values span {
+    padding: 5px 9px;
+
+    background: #F5F8FA;
+
+    color: #66788A;
+
+    border-radius: 10px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+.merit-values span.current {
+    background: #2861C9;
+
+    color: #FFFFFF;
+}
+
+
+.merit-values strong {
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .dashboard-content {
+        padding: 25px 20px 35px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+    }
+
+    .welcome-row {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 5px;
+    }
+
+    .grade-milestones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 235px;
+
+        transform: translateX(-100%);
+    }
+
+    .sidebar:not(.collapsed) {
+        transform: translateX(0);
+    }
+
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .main-content.expanded {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding-right: 15px;
+    }
+
+    .page-title {
+        font-size: 11px;
+    }
+
+    .user-profile span {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 15px 12px 30px;
+    }
+
+    .grade-milestones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .radar-container {
+        padding: 5px 15px 18px;
+    }
+
+    .line-chart-container {
+        padding: 4px 10px 0;
+    }
+
+    .merit-values {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+@media print {
+
+    .sidebar,
+    .topbar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .dashboard-content {
+        max-width: none;
+
+        padding: 0;
+    }
+
+    .dashboard-card {
+        box-shadow: none;
+
+        border: 1px solid #999;
+    }
+
+}
+
+/* =========================================================
+   UPDATE: GRADES, TARGET MARKERS, DOMAIN BARS, INSIGHTS
+   ========================================================= */
+
+/* Active state for every grade (was only Grade B) */
+.grade-level { border: 1px solid transparent; }
+.grade-level.active { color: #FFFFFF; box-shadow: 0 2px 6px rgba(23, 59, 87, 0.18); }
+.grade-a.active { background: #25865A; border-color: #25865A; }
+.grade-b.active { background: #2861C9; border-color: #2861C9; }
+.grade-c.active { background: #A77913; border-color: #A77913; }
+.grade-d.active { background: #B54F4F; border-color: #B54F4F; }
+.grade-f        { background: #F3E1E1; color: #8E3B3B; }
+.grade-f.active { background: #8E3B3B; border-color: #8E3B3B; }
+
+.grade-milestones { grid-template-columns: repeat(5, 1fr); }
+
+/* Target marker (Grade A line) on any track */
+.progress-track,
+.domain-track { position: relative; overflow: visible; }
+
+.target-marker {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    background: #173B57;
+    border-radius: 1px;
+}
+
+.grade-target-label strong { color: #173B57; }
+.grade-target-label.reached { color: #25865A; font-weight: 700; }
+
+/* Domain progress bars */
+.domain-bars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 28px;
+    padding: 16px 20px 6px;
+}
+
+.domain-bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    font-size: 11px;
+}
+
+.domain-bar-name  { font-weight: 800; color: #173B57; }
+.domain-bar-score { color: #66788A; }
+.domain-bar-score strong { color: #173B57; font-weight: 800; }
+
+.domain-track {
+    height: 9px;
+    background: #E8EDF1;
+    border-radius: 8px;
+}
+
+.domain-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.6s ease;
+}
+
+.domain-bar.clubs   .domain-fill { background: #2861C9; }
+.domain-bar.uniform .domain-fill { background: #D9A21B; }
+.domain-bar.sports  .domain-fill { background: #25865A; }
+.domain-bar.extra   .domain-fill { background: #C85C5C; }
+
+.domain-bar-note {
+    margin-top: 5px;
+    color: #66788A;
+    font-size: 11px;
+}
+
+/* Insight chips */
+.insight-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 10px 20px 18px;
+}
+
+.insight {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.insight.good  { background: #DDF8EA; color: #25865A; }
+.insight.focus { background: #FFF3D7; color: #A77913; }
+.insight.wait  { background: #E5EEFF; color: #2861C9; }
+
+/* Radar: Grade A reference ring */
+.radar-target {
+    fill: none;
+    stroke: #25865A;
+    stroke-width: 1.2;
+    stroke-dasharray: 5 3;
+}
+
+/* Line chart: Grade A line + muted future forms */
+.chart-target {
+    stroke: #25865A;
+    stroke-width: 1.2;
+    stroke-dasharray: 5 3;
+}
+.axis-label.target-text { fill: #25865A; font-weight: 700; }
+.axis-label.muted       { fill: #B5C1CB; }
+
+/* Empty state */
+.empty-card { padding: 28px 24px; text-align: center; }
+.empty-card h2 { font-size: 13px; margin-bottom: 6px; }
+.empty-card p  { color: #66788A; font-size: 11px; }
+
+@media (max-width: 650px) {
+    .domain-bars { grid-template-columns: 1fr; }
+    .grade-milestones { grid-template-columns: repeat(5, 1fr); }
+}

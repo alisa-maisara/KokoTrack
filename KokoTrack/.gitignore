@@ -1,0 +1,18 @@
+# Secrets: create these on your own machine, never commit them
+config/db_config.php
+config/kokobot_key.php
+.env
+
+# Files uploaded while testing (the .gitkeep files keep the empty folders)
+uploads/certificates/*
+uploads/attendance_files/*
+config/uploads/certificates/*
+config/uploads/attendance/*
+!.gitkeep
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,375 @@
+/* =========================================================
+   KokoTrack - Activity Records form
+   Page-specific styles only. Shared look lives in ui.css.
+   ========================================================= */
+
+/* ---------- notes panel (replaces the two big coloured boxes) ---------- */
+.notes-panel {
+    margin-bottom: 18px;
+    background: #FFFFFF;
+    border: 1px solid #E3E9ED;
+    border-left: 3px solid #2861C9;
+    border-radius: 8px;
+}
+
+.notes-panel summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    color: #173B57;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.notes-panel summary::-webkit-details-marker { display: none; }
+
+.notes-panel summary::after {
+    content: "\f078";
+    margin-left: auto;
+    color: #66788A;
+    font-family: "Font Awesome 6 Free";
+    font-size: 10px;
+    font-weight: 900;
+    transition: transform 0.2s ease;
+}
+
+.notes-panel[open] summary::after { transform: rotate(180deg); }
+
+.notes-panel ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 16px 14px 34px;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ---------- locked state ---------- */
+.empty-panel {
+    padding: 44px 20px;
+    background: #FFFFFF;
+    border: 1px solid #E3E9ED;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.empty-panel i { margin-bottom: 12px; color: #94A3B8; font-size: 26px; }
+.empty-panel h3 { margin-bottom: 4px; color: #173B57; font-size: 15px; font-weight: 700; }
+.empty-panel p { max-width: 440px; margin: 0 auto 16px; color: #66788A; font-size: 13px; line-height: 1.5; }
+
+/* ---------- record card ---------- */
+#recordsContainer { counter-reset: record; }
+
+.record-card {
+    margin-bottom: 16px;
+    overflow: hidden;
+    counter-increment: record;
+}
+
+.record-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #F5F8FA;
+}
+
+.record-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #173B57;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.record-number {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050A58;
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.record-number::before { content: counter(record); }
+
+.record-domain-badge {
+    padding: 2px 8px;
+    background: #EDF4FF;
+    color: #2861C9;
+    border: 1px solid #C7DCFF;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.btn-remove-card {
+    height: 30px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: #B91C1C;
+    border: 1px solid #FCA5A5;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-remove-card:hover { background: #FEF2F2; }
+
+/* ---------- sections inside a card ---------- */
+.record-card .form-section {
+    padding: 16px 18px;
+    border-top: 1px solid #EEF2F5;
+}
+
+.section-head { margin-bottom: 12px; }
+.section-head h3 { color: #173B57; font-size: 13px; font-weight: 700; }
+.section-head p { margin-top: 2px; color: #66788A; font-size: 12px; line-height: 1.4; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-row + .form-row { margin-top: 14px; }
+
+.form-group { display: flex; flex-direction: column; }
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group label {
+    margin-bottom: 5px;
+    color: #173B57;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #CBD5DE;
+    background: #FFFFFF;
+    color: #173B57;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input,
+.form-group select { height: 38px; padding: 0 12px; }
+.form-group textarea { min-height: 72px; padding: 9px 12px; resize: vertical; }
+
+.form-group input[readonly] { background: #F5F8FA; color: #66788A; }
+
+.optional-tag {
+    margin-left: 6px;
+    padding: 2px 7px;
+    background: #E2E8F0;
+    color: #475569;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ---------- format choice ---------- */
+.radio-cell-group { display: flex; gap: 10px; }
+
+.radio-cell {
+    flex: 1;
+    max-width: 230px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5DE;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.radio-cell:hover { border-color: #2861C9; }
+.radio-cell:has(input:checked) { border-color: #2861C9; background: #EDF4FF; }
+
+.radio-cell input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: #2861C9; cursor: pointer; }
+
+.radio-cell-label { color: #173B57; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.radio-cell-label small { color: #66788A; font-size: 11px; font-weight: 400; }
+
+/* ---------- level tables: the whole cell is the click target ---------- */
+.table-container { width: 100%; overflow-x: auto; }
+
+.pajsk-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    font-size: 13px;
+}
+
+.pajsk-table th,
+.pajsk-table td {
+    border: 1px solid #E3E9ED;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.pajsk-table th { padding: 9px 8px; }
+.pajsk-table th small { display: block; margin-top: 2px; color: #66788A; font-size: 11px; font-weight: 400; }
+
+.pajsk-table th:first-child,
+.pajsk-table td:first-child { width: 190px; padding: 9px 12px; text-align: left; font-weight: 600; color: #173B57; }
+.pajsk-table td:first-child small { display: block; color: #66788A; font-size: 11px; font-weight: 400; }
+
+.pajsk-table td.col-level {
+    position: relative;
+    height: 42px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.pajsk-table input[type="radio"].table-checkbox {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pajsk-table td.col-level::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid #B7C3CF;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pajsk-table td.col-level:hover { background: #F5F8FA; }
+.pajsk-table td.col-level:has(input:checked) { background: #EDF4FF; }
+.pajsk-table td.col-level:has(input:checked)::after {
+    border-color: #2861C9;
+    background: radial-gradient(circle, #2861C9 0 4px, transparent 5px);
+}
+.pajsk-table td.col-level:has(input:focus-visible) { outline: 2px solid #2861C9; outline-offset: -2px; }
+.pajsk-table td.col-level:has(input:disabled) { cursor: not-allowed; }
+.pajsk-table td.col-level:has(input:disabled)::after { opacity: 0.3; }
+
+.table-hint { margin-top: 8px; color: #66788A; font-size: 12px; }
+
+/* ---------- certificate ---------- */
+.cert-upload-card {
+    padding: 14px 16px;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 6px;
+}
+
+.cert-upload-card label { display: block; margin-bottom: 8px; color: #173B57; font-size: 12px; font-weight: 600; }
+
+.cert-input-file { font-family: inherit; font-size: 12px; color: #475569; }
+
+.cert-input-file::file-selector-button {
+    height: 30px;
+    margin-right: 10px;
+    padding: 0 14px;
+    background: #FFFFFF;
+    color: #173B57;
+    border: 1px solid #CBD5DE;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cert-hint { margin-top: 8px; color: #66788A; font-size: 12px; }
+
+.record-card.cert-required .cert-upload-card { background: #FFFBEB; border-color: #D97706; }
+.record-card.cert-required .cert-hint { color: #92400E; font-weight: 600; }
+
+/* extra-curricular sub-sections stay hidden until chosen (JS toggles) */
+.ek-section { display: none; margin-top: 12px; }
+
+/* ---------- action bar stays visible while scrolling ---------- */
+.form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    padding: 12px 18px;
+    background: #FFFFFF;
+    border: 1px solid #E3E9ED;
+    border-radius: 8px;
+    box-shadow: 0 -2px 8px rgba(23, 59, 87, 0.06);
+}
+
+.record-count { margin-left: auto; color: #66788A; font-size: 12px; }
+
+.btn-add-record {
+    height: 38px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: #173B57;
+    border: 1px solid #CBD5DE;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-add-record:hover { background: #F5F8FA; border-color: #173B57; }
+
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: #173B57;
+    color: #FFFFFF;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.submit-button:hover { background: #2A9D8F; }
+
+@media (max-width: 650px) {
+    .form-row { grid-template-columns: 1fr; }
+    .radio-cell-group { flex-direction: column; }
+    .radio-cell { max-width: 100%; }
+    .pajsk-table { min-width: 520px; }
+    .form-actions { flex-wrap: wrap; }
+    .record-count { width: 100%; margin-left: 0; order: -1; }
+}

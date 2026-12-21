@@ -1,0 +1,449 @@
+
+/* =========================================================
+   VERIFICAATION, ATTENDANCE
+   ========================================================= */
+.academic-badge {
+    background: #EAF2FF;
+    color: #173B57;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid #E3E9ED;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(23, 59, 87, 0.04);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* FILTER SECTION */
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.search-input-wrapper,
+.search-box {
+    flex: 1;
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #91A2B3;
+    font-size: 14px;
+}
+
+.search-input-wrapper input,
+.search-box input {
+    width: 100%;
+    height: 38px;
+    padding: 0 15px 0 38px;
+    border: 1px solid #CBD5DE;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #173B57;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input-wrapper input:focus,
+.search-box input:focus {
+    border-color: #173B57;
+}
+
+.status-dropdown,
+.filter-section select {
+    height: 38px;
+    padding: 0 32px 0 14px;
+    border: 1px solid #CBD5DE;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #173B57;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.count-text {
+    display: block;
+    color: #66788A;
+    font-size: 12px;
+}
+
+/* =========================================================
+   STUDENT TABLE
+   ========================================================= */
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #173B57;
+}
+
+.student-table th {
+    padding: 14px 18px;
+    background: #F8FAFC;
+    color: #66788A;
+    border-bottom: 2px solid #E3E9ED;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.student-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #E8EDF1;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.student-table tr:hover td {
+    background: #FAFCFD;
+}
+
+/* STATUS BADGES & PILLS */
+.status,
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.status.approved, .status-approved { color: #15803D; background: #DCFCE7; }
+.status.pending, .status-pending { color: #A16207; background: #FEF9C3; }
+.status.rejected, .status-rejected { color: #B91C1C; background: #FEE2E2; }
+
+/* ACTION BUTTONS */
+.view-btn,
+.view-button {
+   min-width: 140px;
+    height: 42px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 6px;
+    background: #173B57;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.view-btn:hover,
+.view-button:hover {
+    background: #2A9D8F;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px !important;
+    color: #66788A;
+}
+
+.empty-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #CBD5DE;
+}
+
+/* =========================================================
+   MODAL & DYNAMIC REVIEWS
+   ========================================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 10, 88, 0.55);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-container,
+.student-modal {
+    width: 820px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #F8FAFC;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(5, 10, 88, 0.25);
+}
+
+.pajsk-detail-modal {
+    width: 100%;
+}
+
+.modal-header {
+    padding: 20px 24px;
+    background: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E3E9ED;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.modal-header h2 {
+    color: #173B57;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.modal-header p {
+    margin-top: 3px;
+    color: #66788A;
+    font-size: 12px;
+}
+
+.close-modal {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #F4F9F8;
+    color: #173B57;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    background: #E3E9ED;
+}
+
+.modal-section {
+    margin: 18px 24px;
+    padding: 20px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #E3E9ED;
+}
+
+.section-title h3 {
+    color: #173B57;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.section-title p {
+    color: #66788A;
+    font-size: 12px;
+}
+
+/* SUMMARY CARDS IN MODAL */
+.pajsk-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.pajsk-card {
+    padding: 14px;
+    background: #F8FAFC;
+    border: 1px solid #E3E9ED;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.pajsk-card span {
+    font-size: 10px;
+    color: #66788A;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.pajsk-card strong {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+/* ATTENDANCE & SUBMISSION DOMAIN ITEMS */
+.detail-category {
+    margin: 14px 0;
+    padding: 16px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #E3E9ED;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E8EDF1;
+    margin-bottom: 10px;
+}
+
+.category-header h3,
+.category-header strong {
+    color: #173B57;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.attendance-summary {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #66788A;
+    margin-bottom: 10px;
+    background: #F8FAFC;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.attendance-record {
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.attendance-record:last-child {
+    border-bottom: none;
+}
+
+.detail-list div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #F1F3F4;
+    font-size: 12px;
+}
+
+.detail-list div:last-child {
+    border-bottom: none;
+}
+
+.detail-list span { color: #66788A; }
+.detail-list b { color: #173B57; font-weight: 700; }
+
+/* MODAL VERIFICATION BUTTONS */
+.verification-actions,
+.attendance-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.reject-button,
+.approve-button {
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.reject-button { background: #FEE2E2; color: #B91C1C; }
+.reject-button:hover { background: #FCA5A5; }
+
+.approve-button { background: #173B57; color: #FFFFFF; }
+.approve-button:hover { background: #2A9D8F; }
+
+.text-muted {
+    color: #94A3B8;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* =========================================================
+   PAGE CONTAINER (FORM CONTENT & PERFORMANCE CONTENT)
+   ========================================================= */
+.form-content,
+.performance-content {
+    padding: 25px 30px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1050px) {
+    .form-content,
+    .performance-content {
+        padding: 25px 20px 35px;
+    }
+}
+
+@media (max-width: 650px) {
+    .form-content,
+    .performance-content {
+        padding: 15px 12px 30px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .pajsk-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+    .rejection-modal {
+        width: 500px;
+        max-width: 95%;
+    }
+
+#customReasonText {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#rejectionPresetSelect {
+    width: 100%;
+}
