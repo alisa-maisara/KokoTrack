@@ -15,16 +15,8 @@ This is my final year project (Bachelor of Computer Science, UiTM). **Status: in
 PHP, MySQL, JavaScript, HTML/CSS, Google Gemini API
 
 ## Screenshots
+All screenshot are provided on screenshot folder
 _Add screenshots here (login page, student dashboard, result page, teacher verification, KokoBot)._
-
-### Landing Page
-![Landing Page](screenshot/landing page.png)
-
-### student
-![Student Page](screenshot/studentpage.png)
-
-### Teacher 
-![Payment page](screenshot/teacherdashbaord.png)
 
 
 ## Run it on your computer
