@@ -17,6 +17,16 @@ PHP, MySQL, JavaScript, HTML/CSS, Google Gemini API
 ## Screenshots
 _Add screenshots here (login page, student dashboard, result page, teacher verification, KokoBot)._
 
+### Landing Page
+![Landing Page](screenshot/landing page.png)
+
+### student
+![Student Page](screenshot/studentpage.png)
+
+### Teacher 
+![Payment page](screenshot/teacherdashbaord.png)
+
+
 ## Run it on your computer
 You need PHP 8 with MySQL 8.0.16 or newer (Laragon or WAMP both work).
 
