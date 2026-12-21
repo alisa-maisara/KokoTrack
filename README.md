@@ -16,7 +16,6 @@ PHP, MySQL, JavaScript, HTML/CSS, Google Gemini API
 
 ## Screenshots
 All screenshot are provided on screenshot folder
-_Add screenshots here (login page, student dashboard, result page, teacher verification, KokoBot)._
 
 
 ## Run it on your computer
